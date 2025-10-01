@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <title>ALL 125 Assignment 3 Planning System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #003366;
+      --secondary: #FF6600;
+      --light: #ffffff;
+      --text: #000000;
+      --card-bg: #f8f9fa;
+      --sidebar-width: 280px;
+      --border-color: #ddd;
+      --hover-bg: #e0e0e0;
+      --active-bg: #4CAF50;
+      --active-border: #45a049;
+      --guiding-bg: #e8f4fc;
+      --guiding-border: #3498db;
+      --download-bg: #4CAF50;
+      --download-hover: #45a049;
+      --team-note-color: #7f8c8d;
+      --fa-style-family-brands: "Font Awesome 6 Brands";
+      --fa-font-brands: normal 400 1em/1 "Font Awesome 6 Brands";
+      --fa-font-regular: normal 400 1em/1 "Font Awesome 6 Free";
+      --fa-style-family-classic: "Font Awesome 6 Free";
+      --fa-font-solid: normal 900 1em/1 "Font Awesome 6 Free";
+    }
+    
+    * {
+      -webkit-locale: "en";
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body { 
+      font-family: Arial, sans-serif; 
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--light);
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .tab-navigation { 
+      margin-bottom: 15px; 
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--card-bg);
+      padding: 10px;
+      border-radius: 4px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .tab-navigation button { 
+      padding: 8px 15px; 
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    
+    .tab-navigation button:hover {
+      background: var(--hover-bg);
+    }
+    
+    .tab-navigation button.active {
+      background: var(--primary);
+      color: var(--light);
+      border-color: var(--primary);
+      box-shadow: 0 2px 4px rgba(0,51,102,0.2);
+    }
+    
+    .tab-content { 
+      display: none; 
+      padding: 20px; 
+      border: 1px solid var(--border-color); 
+      margin-top: 10px;
+      border-radius: 4px;
+      background: var(--card-bg);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      flex-grow: 1;
+    }
+    
+    /* Specific styling for ClickUP tab */
+    #clickup {
+      background-color: #d2b48c; /* light brown */
+      color: #000000; /* black text */
+    }
+    
+    #clickup h2 {
+      color: #000000;
+      border-bottom: 2px solid #8b4513;
+    }
+    
+    #clickup .guiding-questions {
+      background: #e8f4fc;
+      color: #000000;
+    }
+    
+    #clickup .guiding-questions ul {
+      color: #000000;
+    }
+    
+    #clickup .guiding-questions li {
+      color: #000000;
+    }
+    
+    #clickup textarea {
+      background: #f5deb3;
+      color: #000000;
+      border: 1px solid #8b4513;
+    }
+    
+    #clickup .download-btn {
+      background: #8b4513;
+      color: #ffffff;
+    }
+    
+    #clickup .download-btn:hover {
+      background: #a0522d;
+    }
+    
+    #clickup .evaluation-criteria {
+      background: #f5deb3;
+      color: #000000;
+      border-left: 4px solid #8b4513;
+    }
+    
+    #clickup .evaluation-criteria h3 {
+      color: #000000;
+    }
+    
+    #clickup .evaluation-criteria ul {
+      color: #000000;
+    }
+    
+    #clickup .evaluation-criteria li {
+      color: #000000;
+    }
+    
+    /* Specific styling for Reminders tab */
+    #reminders {
+      background-color: #d2b48c; /* light brown */
+      color: #000000; /* black text */
+    }
+    
+    #reminders h2 {
+      color: #000000;
+      border-bottom: 2px solid #8b4513;
+    }
+    
+    #reminders .guiding-questions {
+      background: #e8f4fc;
+      color: #000000;
+    }
+    
+    #reminders .guiding-questions ul {
+      color: #000000;
+    }
+    
+    #reminders .guiding-questions li {
+      color: #000000;
+    }
+    
+    #reminders textarea {
+      background: #f5deb3;
+      color: #000000;
+      border: 1px solid #8b4513;
+    }
+    
+    #reminders .download-btn {
+      background: #8b4513;
+      color: #ffffff;
+    }
+    
+    #reminders .download-btn:hover {
+      background: #a0522d;
+    }
+    
+    #reminders .evaluation-criteria {
+      background: #f5deb3;
+      color: #000000;
+      border-left: 4px solid #8b4513;
+    }
+    
+    #reminders .evaluation-criteria h3 {
+      color: #000000;
+    }
+    
+    #reminders .evaluation-criteria ul {
+      color: #000000;
+    }
+    
+    #reminders .evaluation-criteria li {
+      color: #000000;
+    }
+    
+    /* Specific styling for GenAI tab */
+    #genai {
+      background-color: #d2b48c; /* light brown */
+      color: #000000; /* black text */
+    }
+    
+    #genai h2 {
+      color: #000000;
+      border-bottom: 2px solid #8b4513;
+    }
+    
+    #genai .guiding-questions {
+      background: #e8f4fc;
+      color: #000000;
+    }
+    
+    #genai .guiding-questions ul {
+      color: #000000;
+    }
+    
+    #genai .guiding-questions li {
+      color: #000000;
+    }
+    
+    #genai textarea {
+      background: #f5deb3;
+      color: #000000;
+      border: 1px solid #8b4513;
+    }
+    
+    #genai .download-btn {
+      background: #8b4513;
+      color: #ffffff;
+    }
+    
+    #genai .download-btn:hover {
+      background: #a0522d;
+    }
+    
+    #genai .evaluation-criteria {
+      background: #f5deb3;
+      color: #000000;
+      border-left: 4px solid #8b4513;
+    }
+    
+    #genai .evaluation-criteria h3 {
+      color: #000000;
+    }
+    
+    #genai .evaluation-criteria ul {
+      color: #000000;
+    }
+    
+    #genai .evaluation-criteria li {
+      color: #000000;
+    }
+    
+    .tab-content h2 { 
+      color: var(--primary);
+      margin-top: 0; 
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--secondary);
+    }
+    
+    .guiding-questions {
+      background: var(--guiding-bg);
+      padding: 15px;
+      border-left: 4px solid var(--guiding-border);
+      margin: 15px 0;
+      border-radius: 0 4px 4px 0;
+    }
+    
+    .guiding-questions ul {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+    
+    .guiding-questions li {
+      margin-bottom: 8px;
+    }
+    
+    textarea { 
+      width: 100%; 
+      height: 200px; 
+      margin-top: 15px;
+      padding: 15px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-family: inherit;
+      resize: vertical;
+      background: var(--light);
+      color: var(--text);
+    }
+    
+    .download-btn {
+      padding: 10px 20px; 
+      background: var(--download-bg); 
+      color: var(--light); 
+      border: none; 
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: background 0.2s;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .download-btn:hover {
+      background: var(--download-hover);
+    }
+    
+    .team-note {
+      font-style: italic;
+      color: var(--team-note-color);
+      margin-bottom: 15px;
+      padding: 10px;
+      background: rgba(248, 249, 250, 0.7);
+      border-radius: 4px;
+      border-left: 3px solid var(--secondary);
+    }
+    
+    h1 {
+      color: var(--primary);
+      margin-bottom: 25px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--secondary);
+      font-size: 28px;
+    }
+    
+    .email-section {
+      margin-top: 20px;
+      padding: 15px;
+      background: var(--card-bg);
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+    }
+    
+    .email-section label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    
+    .email-section input, .email-section textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+    }
+    
+    .email-section .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    .evaluation-criteria {
+      margin-top: 20px;
+      padding: 15px;
+      background: var(--guiding-bg);
+      border-left: 4px solid var(--guiding-border);
+      border-radius: 0 4px 4px 0;
+    }
+    
+    .evaluation-criteria h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+    
+    .evaluation-criteria ul {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+    
+    .evaluation-criteria li {
+      margin-bottom: 8px;
+    }
+    
+    footer {
+      background: linear-gradient(135deg, #003366, #001a33);
+      color: #ffffff;
+      padding: 20px;
+      text-align: center;
+      margin-top: auto;
+      border-top: 2px solid #FF6600;
+      font-size: 0.9rem;
+    }
+    
+    .digital-counter-container {
+      display: inline-block;
+      background: #000;
+      color: #0f0;
+      padding: 15px 25px;
+      border-radius: 8px;
+      border: 2px solid #0f0;
+      box-shadow: 0 0 15px rgba(0, 255, 0, 0.7), 
+                  0 0 30px rgba(0, 255, 0, 0.5),
+                  inset 0 0 10px rgba(0, 255, 0, 0.3);
+      font-family: 'Courier New', monospace;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      margin: 10px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .digital-counter-container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.2), transparent);
+      animation: scan 3s infinite linear;
+    }
+    
+    .digital-counter-container a {
+      color: #0f0;
+      text-decoration: none;
+      font-size: 0.8rem;
+      display: block;
+      margin-top: 8px;
+      transition: all 0.3s;
+    }
+    
+    .digital-counter-container a:hover {
+      color: #ff0;
+      text-decoration: underline;
+    }
+    
+    @keyframes scan {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    
+    @media (max-width: 768px) {
+      .tab-navigation {
+        flex-direction: column;
+      }
+      
+      .tab-navigation button {
+        width: 100%;
+        text-align: left;
+      }
+      
+      .tab-content {
+        padding: 15px;
+      }
+      
+      .email-section .btn-group {
+        flex-direction: column;
+      }
+      
+      footer {
+        font-size: 0.8rem;
+      }
+      
+      .digital-counter-container {
+        padding: 10px 15px;
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>ALL 125 Assignment 3: Group Presentation Planning</h1>
+  <p class="team-note"><i class="fas fa-info-circle" style="margin-right: 8px;"></i>Complete these sections in sequence to ensure your team is fully prepared for the presentation. All notes will be saved locally in your browser.</p>
+  
+  <div class="tab-navigation">
+    <button class="active" onclick="openTab('theme')"><i class="fas fa-book" style="margin-right: 8px;"></i>1. Define Theme & Shared Focus</button>
+    <button onclick="openTab('analysis')"><i class="fas fa-chart-line" style="margin-right: 8px;"></i>2. Individual Article Analysis</button>
+    <button onclick="openTab('genai')"><i class="fas fa-magic" style="margin-right: 8px;"></i>3. GenAI Image Requirements</button>
+    <button onclick="openTab('perspectives')"><i class="fas fa-users" style="margin-right: 8px;"></i>4. Cultural & Disciplinary Perspectives</button>
+    <button onclick="openTab('structure')"><i class="fas fa-list" style="margin-right: 8px;"></i>5. Structure & Delivery Plan</button>
+    <button onclick="openTab('contact')"><i class="fas fa-address-book" style="margin-right: 8px;"></i>6. Contact Details & Meeting Plan</button>
+    <button onclick="openTab('email')"><i class="fas fa-envelope" style="margin-right: 8px;"></i>7. Email Notes & Reminders</button>
+    <button onclick="openTab('clickup')"><i class="fas fa-clipboard-list" style="margin-right: 8px;"></i>8. ClickUP Instructions</button>
+    <button onclick="openTab('reminders')"><i class="fas fa-bell" style="margin-right: 8px;"></i>9. Important Reminders</button>
+  </div>
+
+  <!-- Theme Tab -->
+  <div id="theme" class="tab-content" style="display: block;">
+    <h2><i class="fas fa-book" style="margin-right: 8px;"></i>Define Theme & Shared Focus</h2>
+    <div class="guiding-questions">
+      <p><strong>Guiding questions:</strong></p>
+      <ul>
+        <li>What shared theme connects all group members' individual articles from Assignment 2?</li>
+        <li>How does this theme emerge across different articles and perspectives?</li>
+        <li>What specific aspect of the theme will your group focus on for the presentation?</li>
+        <li>How does this theme relate to broader academic or societal discussions?</li>
+      </ul>
+    </div>
+    <div class="evaluation-criteria">
+      <h3>Relevant to Evaluation Criteria:</h3>
+      <ul>
+        <li>Interpretation and engagement (10 marks)</li>
+        <li>Argumentation and comparison (4 marks)</li>
+      </ul>
+    </div>
+    <textarea id="theme-notes" placeholder="Take notes here... (any language accepted)"></textarea>
+    <button class="download-btn" onclick="downloadNotes('theme-notes', 'theme_notes.txt')"><i class="fas fa-download"></i> Download Notes</button>
+  </div>
+
+  <!-- Analysis Tab -->
+  <div id="analysis" class="tab-content">
+    <h2><i class="fas fa-chart-line" style="margin-right: 8px;"></i>Individual Article Analysis</h2>
+    <div class="guiding-questions">
+      <p><strong>Guiding questions:</strong></p>
+      <ul>
+        <li>What is the main argument of each individual article?</li>
+        <li>How do the articles compare in their approach to the shared theme?</li>
+        <li>What are the key similarities and differences between the articles?</li>
+        <li>How do the articles complement or challenge each other's perspectives?</li>
+        <li>What specific evidence from each article will support your group's argument?</li>
+      </ul>
+    </div>
+    <div class="evaluation-criteria">
+      <h3>Relevant to Evaluation Criteria:</h3>
+      <ul>
+        <li>Interpretation and engagement (10 marks)</li>
+        <li>Argumentation and comparison (4 marks)</li>
+      </ul>
+    </div>
+    <textarea id="analysis-notes" placeholder="Take notes here... (any language accepted)"></textarea>
+    <button class="download-btn" onclick="downloadNotes('analysis-notes', 'analysis_notes.txt')"><i class="fas fa-download"></i> Download Notes</button>
+  </div>
+
+  <!-- GenAI Tab -->
+  <div id="genai" class="tab-content">
+    <h2><i class="fas fa-magic" style="margin-right: 8px;"></i>GenAI Image Requirements</h2>
+    <div class="guiding-questions">
+      <p><strong>Guiding questions:</strong></p>
+      <ul>
+        <li>What visual concept best represents your group's shared theme or perspective?</li>
+        <li>What specific prompt will you use to generate the GenAI image?</li>
+        <li>How does the GenAI image connect to your presentation's main argument?</li>
+        <li>What cultural or linguistic elements should be reflected in the image?</li>
+        <li>How will you incorporate the image into your PowerPoint presentation?</li>
+      </ul>
+      
+      <p><strong>Translanguaging requirements:</strong></p>
+      <ul>
+        <li>What sentence will you include in the primary language of a group member?</li>
+        <li>What is the English interpretation of this sentence?</li>
+        <li>How does this sentence add meaningful depth to the GenAI image?</li>
+      </ul>
+    </div>
+    <div class="evaluation-criteria">
+      <h3>Relevant to Evaluation Criteria:</h3>
+      <ul>
+        <li>GenAI image and translanguaging (4 marks)</li>
+      </ul>
+    </div>
+    <textarea id="genai-notes" placeholder="Take notes here... (any language accepted)"></textarea>
+    <button class="download-btn" onclick="downloadNotes('genai-notes', 'genai_notes.txt')"><i class="fas fa-download"></i> Download Notes</button>
+  </div>
+
+  <!-- Perspectives Tab -->
+  <div id="perspectives" class="tab-content">
+    <h2><i class="fas fa-users" style="margin-right: 8px;"></i>Cultural & Disciplinary Perspectives</h2>
+    <div class="guiding-questions">
+      <p><strong>Guiding questions:</strong></p>
+      <ul>
+        <li>What personal, cultural, and disciplinary perspectives does each team member bring to the shared theme?</li>
+        <li>How do these diverse perspectives shape the group's interpretation of the articles?</li>
+        <li>How will you reflect these perspectives in your presentation?</li>
+        <li>What specific examples from your articles connect to your team's diverse backgrounds?</li>
+        <li>How will you explain the rationale for your comparisons between articles?</li>
+      </ul>
+    </div>
+    <div class="evaluation-criteria">
+      <h3>Relevant to Evaluation Criteria:</h3>
+      <ul>
+        <li>Personal, cultural, and disciplinary reflection (8 marks)</li>
+        <li>Interpretation and engagement (10 marks)</li>
+      </ul>
+    </div>
+    <textarea id="perspectives-notes" placeholder="Take notes here... (any language accepted)"></textarea>
+    <button class="download-btn" onclick="downloadNotes('perspectives-notes', 'perspectives_notes.txt')"><i class="fas fa-download"></i> Download Notes</button>
+  </div>
+
+  <!-- Structure Tab -->
+  <div id="structure" class="tab-content">
+    <h2><i class="fas fa-list" style="margin-right: 8px;"></i>Structure & Delivery Plan</h2>
+    <div class="guiding-questions">
+      <p><strong>Guiding questions:</strong></p>
+      <ul>
+        <li>What is the overall structure of your 10-minute presentation?</li>
+        <li>How will you divide the presentation among team members?</li>
+        <li>How will you ensure smooth transitions between speakers?</li>
+        <li>Where will you incorporate the GenAI image and translanguaging sentence?</li>
+        <li>How will you manage timing to stay within the 10-minute limit?</li>
+        <li>What recording method will you use for the presentation?</li>
+      </ul>
+    </div>
+    <div class="evaluation-criteria">
+      <h3>Relevant to Evaluation Criteria:</h3>
+      <ul>
+        <li>Presentation structure and clarity (4 marks)</li>
+        <li>Interpretation and engagement (10 marks)</li>
+      </ul>
+    </div>
+    <textarea id="structure-notes" placeholder="Take notes here... (any language accepted)"></textarea>
+    <button class="download-btn" onclick="downloadNotes('structure-notes', 'structure_notes.txt')"><i class="fas fa-download"></i> Download Notes</button>
+  </div>
+
+  <!-- Contact Tab -->
+  <div id="contact" class="tab-content">
+    <h2><i class="fas fa-address-book" style="margin-right: 8px;"></i>Contact Details & Meeting Plan</h2>
+    <div class="guiding-questions">
+      <p><strong>Guiding questions:</strong></p>
+      <ul>
+        <li>What are each team member's contact details (email, phone, preferred communication method)?</li>
+        <li>When and where will your next team meeting take place? (Include virtual meeting link if applicable)</li>
+        <li>What specific tasks must be completed before our next meeting?</li>
+        <li>How will we maintain communication between meetings? (e.g., WhatsApp, email, Teams)</li>
+        <li>What is our deadline for completing all presentation elements?</li>
+      </ul>
+    </div>
+    <div class="evaluation-criteria">
+      <h3>Relevant to Evaluation Criteria:</h3>
+      <ul>
+        <li>Interpretation and engagement (10 marks)</li>
+        <li>Presentation structure and clarity (4 marks)</li>
+      </ul>
+    </div>
+    <textarea id="contact-notes" placeholder="Take notes here... (any language accepted)"></textarea>
+    <button class="download-btn" onclick="downloadNotes('contact-notes', 'contact_notes.txt')"><i class="fas fa-download"></i> Download Notes</button>
+  </div>
+
+  <!-- Email Tab -->
+  <div id="email" class="tab-content">
+    <h2><i class="fas fa-envelope" style="margin-right: 8px;"></i>Email Notes & Reminders</h2>
+    <div class="guiding-questions">
+      <p><strong>Compose your email to yourself:</strong></p>
+      <ul>
+        <li>Include all critical team information: contact details, roles, meeting plans, and deadlines</li>
+        <li>Use this as a professional record of your progress and next steps</li>
+        <li>Send yourself a copy to ensure you have access to all planning details</li>
+      </ul>
+    </div>
+    
+    <div class="email-section">
+      <label for="email-subject">Subject:</label>
+      <input type="text" id="email-subject" placeholder="ALL 125 Assignment 3 - Team Notes" style="width: 100%; padding: 8px; margin: 10px 0;">
+      
+      <label for="email-body">Email Body:</label>
+      <textarea id="email-body" placeholder="Your email content will appear here..." style="width: 100%; height: 200px; padding: 10px; margin: 10px 0;"></textarea>
+      
+      <div class="btn-group">
+        <button class="download-btn" onclick="prefillEmailBody()"><i class="fas fa-copy"></i> Pre-fill with all notes</button>
+        <button class="download-btn" onclick="sendEmail()"><i class="fas fa-paper-plane"></i> Send Email</button>
+      </div>
+    </div>
+    
+    <div class="evaluation-criteria">
+      <h3>Assignment Requirements Checklist:</h3>
+      <ul>
+        <li>✅ Form a team of 3-5 students</li>
+        <li>✅ Prepare a 10-minute recorded presentation</li>
+        <li>✅ Compare and contrast articles from individual Reading Reflections</li>
+        <li>✅ Demonstrate personal, cultural, and disciplinary perspectives</li>
+        <li>✅ Include GenAI-generated image with prompt</li>
+        <li>✅ Accompany image with L1 sentence + English interpretation</li>
+        <li>✅ Submit PowerPoint outline on ClickUP</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ClickUP Tab -->
+  <div id="clickup" class="tab-content">
+    <h2><i class="fas fa-clipboard-list" style="margin-right: 8px;"></i>ClickUP Instructions</h2>
+    <div class="guiding-questions">
+      <p><strong>How to submit your Assignment 3 on ClickUP:</strong></p>
+      <ul>
+        <li>1. Log in to ClickUP using your University of Pretoria credentials</li>
+        <li>2. Navigate to the <strong>ALL 125</strong> course</li>
+        <li>3. Go to <strong>Assessments</strong> > <strong>Assignment 3: Group Presentation</strong></li>
+        <li>4. Click the <strong>"Submit Assignment"</strong> button</li>
+        <li>5. Upload your PowerPoint file containing the presentation outline</li>
+        <li>6. Include the GenAI image and prompt in your PowerPoint</li>
+        <li>7. Confirm your submission before the deadline of <strong>20 December 2025</strong></li>
+        <li>8. Check your submission confirmation email to ensure it was successful</li>
+      </ul>
+      
+      <p><strong>Important notes:</strong></p>
+      <ul>
+        <li>Presentations must be recorded and uploaded (not delivered live in class)</li>
+        <li>Submit the PowerPoint outline before the deadline</li>
+        <li>Ensure all team members' names are included in the submission</li>
+        <li>Submit at least 1 hour before the deadline to avoid technical issues</li>
+      </ul>
+      
+      <p><strong>Direct access link:</strong><br>
+      <a href="https://clickup.up.ac.za/ultra/courses/_181368_1/outline/assessment/test/_4591301_1?courseId=_181368_1&gradeitemView=details" target="_blank" style="color: #000000; font-weight: bold; text-decoration: underline;">
+        Click here to access ClickUP Assignment 3 Submission Page
+      </a></p>
+    </div>
+    
+    <div class="evaluation-criteria">
+      <h3>ClickUP Submission Requirements:</h3>
+      <ul>
+        <li>✅ PowerPoint file with presentation outline</li>
+        <li>✅ GenAI-generated image with prompt</li>
+        <li>✅ Translanguaging sentence in L1 + English interpretation</li>
+        <li>✅ All team members' names included</li>
+        <li>✅ Submission made before 20 December 2025 deadline</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Reminders Tab -->
+  <div id="reminders" class="tab-content">
+    <h2><i class="fas fa-bell" style="margin-right: 8px;"></i>Important Reminders</h2>
+    <div class="guiding-questions">
+      <p><strong>Key reminders for your presentation submission:</strong></p>
+      <ul>
+        <li><strong>1) Presentation format:</strong> Presentations must be recorded and uploaded, not delivered live in class. Ensure your recording is clear and professional.</li>
+        <li><strong>2) GenAI requirements:</strong> Include a GenAI-generated image that captures your group's collective theme. Submit the exact prompt used to generate the image.</li>
+        <li><strong>3) Translanguaging:</strong> Accompany the GenAI image with one sentence in a primary language spoken by a group member, along with an English interpretation.</li>
+        <li><strong>4) Submission responsibility:</strong> One team member should submit the PowerPoint outline on ClickUP. Ensure all team members' names and student numbers are included in the presentation.</li>
+        <li><strong>5) Deadline:</strong> All submissions must be made by <strong>20 December 2025</strong> at 23:59 SAST. Late submissions will be penalized according to university policy.</li>
+        <li><strong>6) Technical check:</strong> Test your recording and PowerPoint file before submission to ensure it opens correctly and plays without errors.</li>
+        <li><strong>7) Team coordination:</strong> Ensure all team members understand their roles and responsibilities for the presentation.</li>
+      </ul>
+      
+      <p><strong>Additional tips for success:</strong></p>
+      <ul>
+        <li>Practice your presentation as a team to ensure smooth transitions and timing</li>
+        <li>Confirm all team members have access to the presentation files</li>
+        <li>Save multiple versions of your presentation files (e.g., .pptx, .pdf)</li>
+        <li>Have backup plans for technical issues (e.g., alternative recording device, cloud storage access)</li>
+        <li>Ensure your recording environment is quiet with good audio quality</li>
+      </ul>
+    </div>
+    
+    <div class="evaluation-criteria">
+      <h3>Reminders Checklist:</h3>
+      <ul>
+        <li>✅ Presentation recorded and ready for upload</li>
+        <li>✅ GenAI image and prompt prepared</li>
+        <li>✅ Translanguaging sentence included</li>
+        <li>✅ All team members' names and student numbers included</li>
+        <li>✅ Submission deadline (20 December 2025) noted</li>
+        <li>✅ Presentation file tested for technical issues</li>
+        <li>✅ All team members understand their roles</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <div class="digital-counter-container">
+      <a href='https://www.free-counters.org/'>... by Free-Counters.org</a>
+      <script type='text/javascript' src='https://www.freevisitorcounters.com/auth.php?id=b146e95860d46dc0746ff71ca8f9353313352ea5'></script>
+      <script type="text/javascript" src="https://www.freevisitorcounters.com/en/home/counter/1399576/t/5"></script>
+    </div>
+    <p>ALL 125 Assignment 3 Planning System &copy; 2023 | All notes saved locally in your browser</p>
+  </footer>
+
+  <script>
+    function openTab(tabName) {
+      // Update active tab button
+      const buttons = document.querySelectorAll('.tab-navigation button');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      document.querySelector(`button[onclick*="${tabName}"]`).classList.add('active');
+      
+      // Show selected tab
+      const tabs = document.querySelectorAll('.tab-content');
+      tabs.forEach(tab => tab.style.display = 'none');
+      document.getElementById(tabName).style.display = 'block';
+    }
+
+    function downloadNotes(textareaId, filename) {
+      const text = document.getElementById(textareaId).value;
+      if (!text.trim()) {
+        alert('No notes to download! Please enter some content first.');
+        return;
+      }
+      
+      const blob = new Blob([text], {type: 'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      alert(`Notes saved as ${filename}!`);
+    }
+
+    function prefillEmailBody() {
+      const theme = document.getElementById('theme-notes').value || 'No notes';
+      const analysis = document.getElementById('analysis-notes').value || 'No notes';
+      const genai = document.getElementById('genai-notes').value || 'No notes';
+      const perspectives = document.getElementById('perspectives-notes').value || 'No notes';
+      const structure = document.getElementById('structure-notes').value || 'No notes';
+      const contact = document.getElementById('contact-notes').value || 'No notes';
+      
+      const formattedNotes = `
+Theme & Shared Focus:
+${theme}
+
+Individual Article Analysis:
+${analysis}
+
+GenAI Image Requirements:
+${genai}
+
+Cultural & Disciplinary Perspectives:
+${perspectives}
+
+Structure & Delivery Plan:
+${structure}
+
+Contact Details & Meeting Plan:
+${contact}
+      `;
+      
+      document.getElementById('email-body').value = formattedNotes;
+      document.getElementById('email-subject').value = 'ALL 125 Assignment 3 - Team Notes';
+    }
+
+    function sendEmail() {
+      const subject = document.getElementById('email-subject').value || 'ALL 125 Assignment 3 Notes';
+      const body = document.getElementById('email-body').value;
+      const mailtoLink = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoLink;
+    }
+  </script>
+</body>
+</html>

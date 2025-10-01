@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8">
-  <title>ALL 125 Assignment 3 Planning System</title>
+  <title>ALL 124 Assignment 3 Planning System</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     :root {
@@ -470,148 +470,161 @@
         font-size: 1.2rem;
       }
     }
+    
+    /* New styling for the ClickUP link button */
+    .clickup-link-btn {
+      background-color: #003366;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-block;
+      margin: 15px 0;
+      transition: all 0.3s;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0, 51, 102, 0.3);
+    }
+    
+    .clickup-link-btn:hover {
+      background-color: #002244;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 51, 102, 0.4);
+    }
+    
+    .clickup-link-btn i {
+      margin-right: 8px;
+    }
+    
+    .clickup-contact {
+      background: #e8f4fc;
+      padding: 15px;
+      border-radius: 4px;
+      border-left: 4px solid #3498db;
+      margin: 15px 0;
+    }
+    
+    .clickup-contact h3 {
+      color: #003366;
+      margin-top: 0;
+    }
+    
+    .clickup-contact p {
+      margin: 5px 0;
+    }
   </style>
 </head>
 <body>
-  <h1>ALL 125 Assignment 3: Group Presentation Planning</h1>
+  <h1>ALL 124 Assignment 3: Team Argumentation Presentation Planning</h1>
   <p class="team-note"><i class="fas fa-info-circle" style="margin-right: 8px;"></i>Complete these sections in sequence to ensure your team is fully prepared for the presentation. All notes will be saved locally in your browser.</p>
   
   <div class="tab-navigation">
-    <button class="active" onclick="openTab('theme')"><i class="fas fa-book" style="margin-right: 8px;"></i>1. Define Theme & Shared Focus</button>
-    <button onclick="openTab('analysis')"><i class="fas fa-chart-line" style="margin-right: 8px;"></i>2. Individual Article Analysis</button>
-    <button onclick="openTab('genai')"><i class="fas fa-magic" style="margin-right: 8px;"></i>3. GenAI Image Requirements</button>
-    <button onclick="openTab('perspectives')"><i class="fas fa-users" style="margin-right: 8px;"></i>4. Cultural & Disciplinary Perspectives</button>
-    <button onclick="openTab('structure')"><i class="fas fa-list" style="margin-right: 8px;"></i>5. Structure & Delivery Plan</button>
-    <button onclick="openTab('contact')"><i class="fas fa-address-book" style="margin-right: 8px;"></i>6. Contact Details & Meeting Plan</button>
-    <button onclick="openTab('email')"><i class="fas fa-envelope" style="margin-right: 8px;"></i>7. Email Notes & Reminders</button>
-    <button onclick="openTab('clickup')"><i class="fas fa-clipboard-list" style="margin-right: 8px;"></i>8. ClickUP Instructions</button>
-    <button onclick="openTab('reminders')"><i class="fas fa-bell" style="margin-right: 8px;"></i>9. Important Reminders</button>
+    <button class="active" onclick="openTab('thesis')"><i class="fas fa-graduation-cap" style="margin-right: 8px;"></i>1. Define Thesis Statements</button>
+    <button onclick="openTab('theme')"><i class="fas fa-book" style="margin-right: 8px;"></i>2. Final Argumentative Theme & Topic</button>
+    <button onclick="openTab('data')"><i class="fas fa-database" style="margin-right: 8px;"></i>3. Identify Key Data</button>
+    <button onclick="openTab('roles')"><i class="fas fa-users" style="margin-right: 8px;"></i>4. Finalise Roles & Format</button>
+    <button onclick="openTab('contact')"><i class="fas fa-address-book" style="margin-right: 8px;"></i>5. Contact Details & Meeting Plan</button>
+    <button onclick="openTab('email')"><i class="fas fa-envelope" style="margin-right: 8px;"></i>6. Email Notes & Reminders</button>
+    <button onclick="openTab('clickup')"><i class="fas fa-clipboard-list" style="margin-right: 8px;"></i>7. ClickUP Instructions</button>
+    <button onclick="openTab('reminders')"><i class="fas fa-bell" style="margin-right: 8px;"></i>8. Important Reminders</button>
   </div>
 
-  <!-- Theme Tab -->
-  <div id="theme" class="tab-content" style="display: block;">
-    <h2><i class="fas fa-book" style="margin-right: 8px;"></i>Define Theme & Shared Focus</h2>
+  <!-- Thesis Tab -->
+  <div id="thesis" class="tab-content" style="display: block;">
+    <h2><i class="fas fa-graduation-cap" style="margin-right: 8px;"></i>Define Thesis Statements</h2>
     <div class="guiding-questions">
       <p><strong>Guiding questions:</strong></p>
       <ul>
-        <li>What shared theme connects all group members' individual articles from Assignment 2?</li>
-        <li>How does this theme emerge across different articles and perspectives?</li>
-        <li>What specific aspect of the theme will your group focus on for the presentation?</li>
-        <li>How does this theme relate to broader academic or societal discussions?</li>
+        <li>What is our team's clear, debatable position on the chosen issue?</li>
+        <li>How does our thesis statement address the 'why' and 'so what' of our argument?</li>
+        <li>What specific elements must our thesis include (position, scope, rationale)?</li>
+        <li>How will this thesis guide our evidence selection and structure?</li>
       </ul>
     </div>
     <div class="evaluation-criteria">
       <h3>Relevant to Evaluation Criteria:</h3>
       <ul>
-        <li>Interpretation and engagement (10 marks)</li>
-        <li>Argumentation and comparison (4 marks)</li>
+        <li>Clarity and strength of argument (8 marks)</li>
+        <li>Use of evidence from required texts (6 marks)</li>
+      </ul>
+    </div>
+    <textarea id="thesis-notes" placeholder="Take notes here... (any language accepted)"></textarea>
+    <button class="download-btn" onclick="downloadNotes('thesis-notes', 'thesis_notes.txt')"><i class="fas fa-download"></i> Download Notes</button>
+  </div>
+
+  <!-- Theme Tab -->
+  <div id="theme" class="tab-content">
+    <h2><i class="fas fa-book" style="margin-right: 8px;"></i>Final Argumentative Theme & Topic</h2>
+    <div class="guiding-questions">
+      <p><strong>Guiding questions:</strong></p>
+      <ul>
+        <li>What specific theme from Assignment 2 have we selected? (Unemployment, Corruption, Entrepreneurship, etc.)</li>
+        <li>What precise debatable issue within this theme will we address?</li>
+        <li>Why is this issue particularly relevant to current societal or academic discussions?</li>
+        <li>How does our chosen topic meet the assignment requirements for a debatable issue?</li>
+      </ul>
+    </div>
+    <div class="evaluation-criteria">
+      <h3>Relevant to Evaluation Criteria:</h3>
+      <ul>
+        <li>Clarity and strength of argument (8 marks)</li>
+        <li>Use of evidence from required texts (6 marks)</li>
       </ul>
     </div>
     <textarea id="theme-notes" placeholder="Take notes here... (any language accepted)"></textarea>
     <button class="download-btn" onclick="downloadNotes('theme-notes', 'theme_notes.txt')"><i class="fas fa-download"></i> Download Notes</button>
   </div>
 
-  <!-- Analysis Tab -->
-  <div id="analysis" class="tab-content">
-    <h2><i class="fas fa-chart-line" style="margin-right: 8px;"></i>Individual Article Analysis</h2>
+  <!-- Data Tab -->
+  <div id="data" class="tab-content">
+    <h2><i class="fas fa-database" style="margin-right: 8px;"></i>Identify Key Data</h2>
     <div class="guiding-questions">
       <p><strong>Guiding questions:</strong></p>
       <ul>
-        <li>What is the main argument of each individual article?</li>
-        <li>How do the articles compare in their approach to the shared theme?</li>
-        <li>What are the key similarities and differences between the articles?</li>
-        <li>How do the articles complement or challenge each other's perspectives?</li>
-        <li>What specific evidence from each article will support your group's argument?</li>
+        <li>What are the two key articles we will use as primary evidence? (Include full titles and authors)</li>
+        <li>What specific data, statistics, or arguments from each article support our thesis?</li>
+        <li>How will we cite these sources using Harvard style in our presentation?</li>
+        <li>How do these sources help us address potential counterarguments?</li>
+        <li>How will we incorporate one visual aid (graph, chart, or diagram) to support our argument?</li>
       </ul>
     </div>
     <div class="evaluation-criteria">
       <h3>Relevant to Evaluation Criteria:</h3>
       <ul>
-        <li>Interpretation and engagement (10 marks)</li>
-        <li>Argumentation and comparison (4 marks)</li>
+        <li>Use of evidence from required texts (6 marks)</li>
+        <li>Visual aid effectiveness (5 marks)</li>
+        <li>Acknowledgement and rebuttal of counterarguments (5 marks)</li>
       </ul>
     </div>
-    <textarea id="analysis-notes" placeholder="Take notes here... (any language accepted)"></textarea>
-    <button class="download-btn" onclick="downloadNotes('analysis-notes', 'analysis_notes.txt')"><i class="fas fa-download"></i> Download Notes</button>
+    <textarea id="data-notes" placeholder="Take notes here... (any language accepted)"></textarea>
+    <button class="download-btn" onclick="downloadNotes('data-notes', 'data_notes.txt')"><i class="fas fa-download"></i> Download Notes</button>
   </div>
 
-  <!-- GenAI Tab -->
-  <div id="genai" class="tab-content">
-    <h2><i class="fas fa-magic" style="margin-right: 8px;"></i>GenAI Image Requirements</h2>
+  <!-- Roles Tab -->
+  <div id="roles" class="tab-content">
+    <h2><i class="fas fa-users" style="margin-right: 8px;"></i>Finalise Roles & Format</h2>
     <div class="guiding-questions">
       <p><strong>Guiding questions:</strong></p>
       <ul>
-        <li>What visual concept best represents your group's shared theme or perspective?</li>
-        <li>What specific prompt will you use to generate the GenAI image?</li>
-        <li>How does the GenAI image connect to your presentation's main argument?</li>
-        <li>What cultural or linguistic elements should be reflected in the image?</li>
-        <li>How will you incorporate the image into your PowerPoint presentation?</li>
-      </ul>
-      
-      <p><strong>Translanguaging requirements:</strong></p>
-      <ul>
-        <li>What sentence will you include in the primary language of a group member?</li>
-        <li>What is the English interpretation of this sentence?</li>
-        <li>How does this sentence add meaningful depth to the GenAI image?</li>
+        <li>What specific roles will each team member take? (Researcher, Presenter, Visual Designer, etc.)</li>
+        <li>Will our presentation be face-to-face or digital? What factors influenced this decision?</li>
+        <li>How will we ensure equal contribution from all team members throughout the process?</li>
+        <li>What specific responsibilities does each role have for the presentation structure?</li>
+        <li>How will we manage the 8-10 minute time limit for our presentation?</li>
       </ul>
     </div>
     <div class="evaluation-criteria">
       <h3>Relevant to Evaluation Criteria:</h3>
       <ul>
-        <li>GenAI image and translanguaging (4 marks)</li>
+        <li>Team coordination and contribution (4 marks)</li>
+        <li>Clarity and strength of argument (8 marks)</li>
+        <li>Strong, concise conclusion (2 marks)</li>
       </ul>
     </div>
-    <textarea id="genai-notes" placeholder="Take notes here... (any language accepted)"></textarea>
-    <button class="download-btn" onclick="downloadNotes('genai-notes', 'genai_notes.txt')"><i class="fas fa-download"></i> Download Notes</button>
-  </div>
-
-  <!-- Perspectives Tab -->
-  <div id="perspectives" class="tab-content">
-    <h2><i class="fas fa-users" style="margin-right: 8px;"></i>Cultural & Disciplinary Perspectives</h2>
-    <div class="guiding-questions">
-      <p><strong>Guiding questions:</strong></p>
-      <ul>
-        <li>What personal, cultural, and disciplinary perspectives does each team member bring to the shared theme?</li>
-        <li>How do these diverse perspectives shape the group's interpretation of the articles?</li>
-        <li>How will you reflect these perspectives in your presentation?</li>
-        <li>What specific examples from your articles connect to your team's diverse backgrounds?</li>
-        <li>How will you explain the rationale for your comparisons between articles?</li>
-      </ul>
-    </div>
-    <div class="evaluation-criteria">
-      <h3>Relevant to Evaluation Criteria:</h3>
-      <ul>
-        <li>Personal, cultural, and disciplinary reflection (8 marks)</li>
-        <li>Interpretation and engagement (10 marks)</li>
-      </ul>
-    </div>
-    <textarea id="perspectives-notes" placeholder="Take notes here... (any language accepted)"></textarea>
-    <button class="download-btn" onclick="downloadNotes('perspectives-notes', 'perspectives_notes.txt')"><i class="fas fa-download"></i> Download Notes</button>
-  </div>
-
-  <!-- Structure Tab -->
-  <div id="structure" class="tab-content">
-    <h2><i class="fas fa-list" style="margin-right: 8px;"></i>Structure & Delivery Plan</h2>
-    <div class="guiding-questions">
-      <p><strong>Guiding questions:</strong></p>
-      <ul>
-        <li>What is the overall structure of your 10-minute presentation?</li>
-        <li>How will you divide the presentation among team members?</li>
-        <li>How will you ensure smooth transitions between speakers?</li>
-        <li>Where will you incorporate the GenAI image and translanguaging sentence?</li>
-        <li>How will you manage timing to stay within the 10-minute limit?</li>
-        <li>What recording method will you use for the presentation?</li>
-      </ul>
-    </div>
-    <div class="evaluation-criteria">
-      <h3>Relevant to Evaluation Criteria:</h3>
-      <ul>
-        <li>Presentation structure and clarity (4 marks)</li>
-        <li>Interpretation and engagement (10 marks)</li>
-      </ul>
-    </div>
-    <textarea id="structure-notes" placeholder="Take notes here... (any language accepted)"></textarea>
-    <button class="download-btn" onclick="downloadNotes('structure-notes', 'structure_notes.txt')"><i class="fas fa-download"></i> Download Notes</button>
+    <textarea id="roles-notes" placeholder="Take notes here... (any language accepted)"></textarea>
+    <button class="download-btn" onclick="downloadNotes('roles-notes', 'roles_notes.txt')"><i class="fas fa-download"></i> Download Notes</button>
   </div>
 
   <!-- Contact Tab -->
@@ -621,7 +634,7 @@
       <p><strong>Guiding questions:</strong></p>
       <ul>
         <li>What are each team member's contact details (email, phone, preferred communication method)?</li>
-        <li>When and where will your next team meeting take place? (Include virtual meeting link if applicable)</li>
+        <li>When and where will our next team meeting take place? (Include virtual meeting link if applicable)</li>
         <li>What specific tasks must be completed before our next meeting?</li>
         <li>How will we maintain communication between meetings? (e.g., WhatsApp, email, Teams)</li>
         <li>What is our deadline for completing all presentation elements?</li>
@@ -630,8 +643,8 @@
     <div class="evaluation-criteria">
       <h3>Relevant to Evaluation Criteria:</h3>
       <ul>
-        <li>Interpretation and engagement (10 marks)</li>
-        <li>Presentation structure and clarity (4 marks)</li>
+        <li>Team coordination and contribution (4 marks)</li>
+        <li>Strong, concise conclusion (2 marks)</li>
       </ul>
     </div>
     <textarea id="contact-notes" placeholder="Take notes here... (any language accepted)"></textarea>
@@ -652,7 +665,7 @@
     
     <div class="email-section">
       <label for="email-subject">Subject:</label>
-      <input type="text" id="email-subject" placeholder="ALL 125 Assignment 3 - Team Notes" style="width: 100%; padding: 8px; margin: 10px 0;">
+      <input type="text" id="email-subject" placeholder="ALL 124 Assignment 3 - Team Notes" style="width: 100%; padding: 8px; margin: 10px 0;">
       
       <label for="email-body">Email Body:</label>
       <textarea id="email-body" placeholder="Your email content will appear here..." style="width: 100%; height: 200px; padding: 10px; margin: 10px 0;"></textarea>
@@ -666,13 +679,17 @@
     <div class="evaluation-criteria">
       <h3>Assignment Requirements Checklist:</h3>
       <ul>
-        <li>✅ Form a team of 3-5 students</li>
-        <li>✅ Prepare a 10-minute recorded presentation</li>
-        <li>✅ Compare and contrast articles from individual Reading Reflections</li>
-        <li>✅ Demonstrate personal, cultural, and disciplinary perspectives</li>
-        <li>✅ Include GenAI-generated image with prompt</li>
-        <li>✅ Accompany image with L1 sentence + English interpretation</li>
-        <li>✅ Submit PowerPoint outline on ClickUP</li>
+        <li>✅ Choose ONE theme from Assignment 2 (Unemployment, Corruption, Entrepreneurship, etc.)</li>
+        <li>✅ Form a team of 3–5 students</li>
+        <li>✅ Use articles from Assignment 2 as primary evidence</li>
+        <li>✅ Cite sources using Harvard style (in-slide or in-narrative)</li>
+        <li>✅ Include at least one visual (graph, chart, or diagram) to support argument</li>
+        <li>✅ Acknowledge and refute one credible counterargument</li>
+        <li>✅ Ensure equal contribution from all team members</li>
+        <li>✅ Max 8-10 minutes presentation</li>
+        <li>✅ Submit slides or digital narrative link via clickUP (Turnitin-enabled)</li>
+        <li>✅ Font: Arial/Times New Roman, size ≤12 | Spacing: 1.5 (for supporting docs)</li>
+        <li>✅ Extra credit: Include x2 examples of meaningful and effective translanguaging</li>
       </ul>
     </div>
   </div>
@@ -684,37 +701,50 @@
       <p><strong>How to submit your Assignment 3 on ClickUP:</strong></p>
       <ul>
         <li>1. Log in to ClickUP using your University of Pretoria credentials</li>
-        <li>2. Navigate to the <strong>ALL 125</strong> course</li>
-        <li>3. Go to <strong>Assessments</strong> > <strong>Assignment 3: Group Presentation</strong></li>
+        <li>2. Navigate to the <strong>ALL 124</strong> course</li>
+        <li>3. Go to <strong>Assessments</strong> > <strong>Assignment 3: Team Argumentation Presentation</strong></li>
         <li>4. Click the <strong>"Submit Assignment"</strong> button</li>
-        <li>5. Upload your PowerPoint file containing the presentation outline</li>
-        <li>6. Include the GenAI image and prompt in your PowerPoint</li>
-        <li>7. Confirm your submission before the deadline of <strong>20 December 2025</strong></li>
-        <li>8. Check your submission confirmation email to ensure it was successful</li>
+        <li>5. Choose one of these submission options:
+          <ul>
+            <li>Upload your presentation slides (PowerPoint, Google Slides, or PDF)</li>
+            <li>Submit a digital narrative link (e.g., YouTube video link, Google Slides share link)</li>
+          </ul>
+        </li>
+        <li>6. Confirm your submission before the deadline of <strong>31 October</strong> (extended from original date)</li>
+        <li>7. Check your submission confirmation email to ensure it was successful</li>
       </ul>
       
       <p><strong>Important notes:</strong></p>
       <ul>
-        <li>Presentations must be recorded and uploaded (not delivered live in class)</li>
-        <li>Submit the PowerPoint outline before the deadline</li>
-        <li>Ensure all team members' names are included in the submission</li>
+        <li>ClickUP uses Turnitin for plagiarism checking - ensure your work is properly cited</li>
+        <li>For group submissions, one team member should submit on behalf of the entire team</li>
+        <li>Double-check that all team members' names are included in the submission</li>
         <li>Submit at least 1 hour before the deadline to avoid technical issues</li>
       </ul>
       
-      <p><strong>Direct access link:</strong><br>
-      <a href="https://clickup.up.ac.za/ultra/courses/_181368_1/outline/assessment/test/_4591301_1?courseId=_181368_1&gradeitemView=details" target="_blank" style="color: #000000; font-weight: bold; text-decoration: underline;">
-        Click here to access ClickUP Assignment 3 Submission Page
-      </a></p>
+      <div class="clickup-contact">
+        <h3><i class="fas fa-user-tie" style="margin-right: 8px;"></i>Important Contact Information</h3>
+        <p><strong>Dr. Oscar Eybers</strong> will be taking over Dr. De Waal's groups after test week.</p>
+        <p><strong>Email:</strong> <a href="mailto:oscar.eybers@up.ac.za" style="color: #003366; font-weight: bold;">oscar.eybers@up.ac.za</a></p>
+        <p><strong>Important:</strong> If your team plans to present face-to-face or digitally, you must confirm this with Dr. Eybers <strong>before</strong> the presentation date.</p>
+      </div>
+      
+      <p><strong>Direct access link:</strong></p>
+      <a href="https://clickup.up.ac.za/ultra/courses/_181354_1/outline/assessment/test/_4594308_1?courseId=_181354_1&gradeitemView=details" class="clickup-link-btn" target="_blank">
+        <i class="fas fa-external-link-alt"></i> ClickUP Assignment 3 Submission Page
+      </a>
     </div>
     
     <div class="evaluation-criteria">
       <h3>ClickUP Submission Requirements:</h3>
       <ul>
-        <li>✅ PowerPoint file with presentation outline</li>
-        <li>✅ GenAI-generated image with prompt</li>
-        <li>✅ Translanguaging sentence in L1 + English interpretation</li>
-        <li>✅ All team members' names included</li>
-        <li>✅ Submission made before 20 December 2025 deadline</li>
+        <li>✅ Presentation must be 8-10 minutes in length</li>
+        <li>✅ All team members must contribute equally</li>
+        <li>✅ Sources must be cited using Harvard style</li>
+        <li>✅ Visual aid must be included to support argument</li>
+        <li>✅ Counterargument must be acknowledged and refuted</li>
+        <li>✅ Submission must be made via the official ClickUP portal</li>
+        <li>✅ File formats: PPTX, PDF, or shareable link for digital narratives</li>
       </ul>
     </div>
   </div>
@@ -725,35 +755,35 @@
     <div class="guiding-questions">
       <p><strong>Key reminders for your presentation submission:</strong></p>
       <ul>
-        <li><strong>1) Presentation format:</strong> Presentations must be recorded and uploaded, not delivered live in class. Ensure your recording is clear and professional.</li>
-        <li><strong>2) GenAI requirements:</strong> Include a GenAI-generated image that captures your group's collective theme. Submit the exact prompt used to generate the image.</li>
-        <li><strong>3) Translanguaging:</strong> Accompany the GenAI image with one sentence in a primary language spoken by a group member, along with an English interpretation.</li>
-        <li><strong>4) Submission responsibility:</strong> One team member should submit the PowerPoint outline on ClickUP. Ensure all team members' names and student numbers are included in the presentation.</li>
-        <li><strong>5) Deadline:</strong> All submissions must be made by <strong>20 December 2025</strong> at 23:59 SAST. Late submissions will be penalized according to university policy.</li>
-        <li><strong>6) Technical check:</strong> Test your recording and PowerPoint file before submission to ensure it opens correctly and plays without errors.</li>
-        <li><strong>7) Team coordination:</strong> Ensure all team members understand their roles and responsibilities for the presentation.</li>
+        <li><strong>1) Presentation format:</strong> Presentations may be face-to-face or digital. All teams must confirm their format choice with Dr. Eybers (oscar.eybers@up.ac.za) <strong>before</strong> the presentation date.</li>
+        <li><strong>2) Digital presentations:</strong> Digital presentations must include either spoken narration (recorded voice) or digital narration (e.g., AI voice generation). Ensure audio quality is clear and professional.</li>
+        <li><strong>3) Submission responsibility:</strong> Only the team leader submits on behalf of the team in ClickUP. All student names and student numbers must be included in the submission document or description.</li>
+        <li><strong>4) Individual submissions:</strong> Individual submissions cannot receive 75% or higher. Group work must be submitted as a team for full marks.</li>
+        <li><strong>5) Deadline:</strong> All submissions must be made by <strong>31 October</strong> at 23:59 SAST. Late submissions will be penalized according to university policy.</li>
+        <li><strong>6) Turnitin check:</strong> Your submission will undergo Turnitin plagiarism checking. Ensure all sources are properly cited using Harvard style.</li>
+        <li><strong>7) Technical check:</strong> Test your presentation file or link before submission to ensure it opens correctly and plays without errors.</li>
       </ul>
       
       <p><strong>Additional tips for success:</strong></p>
       <ul>
         <li>Practice your presentation as a team to ensure smooth transitions and timing</li>
-        <li>Confirm all team members have access to the presentation files</li>
-        <li>Save multiple versions of your presentation files (e.g., .pptx, .pdf)</li>
-        <li>Have backup plans for technical issues (e.g., alternative recording device, cloud storage access)</li>
-        <li>Ensure your recording environment is quiet with good audio quality</li>
+        <li>Confirm all team members understand their roles and responsibilities</li>
+        <li>Double-check all contact information for team members</li>
+        <li>Save multiple versions of your presentation files (e.g., .pptx, .pdf, .key)</li>
+        <li>Have backup plans for technical issues (e.g., alternative device, cloud storage access)</li>
       </ul>
     </div>
     
     <div class="evaluation-criteria">
       <h3>Reminders Checklist:</h3>
       <ul>
-        <li>✅ Presentation recorded and ready for upload</li>
-        <li>✅ GenAI image and prompt prepared</li>
-        <li>✅ Translanguaging sentence included</li>
+        <li>✅ Presentation format (face-to-face or digital) confirmed with Dr. Eybers</li>
+        <li>✅ Digital narration (if applicable) prepared and tested</li>
+        <li>✅ Team leader identified for submission</li>
         <li>✅ All team members' names and student numbers included</li>
-        <li>✅ Submission deadline (20 December 2025) noted</li>
-        <li>✅ Presentation file tested for technical issues</li>
-        <li>✅ All team members understand their roles</li>
+        <li>✅ Submission will be made as a team (not individually)</li>
+        <li>✅ Submission deadline (31 October) noted</li>
+        <li>✅ Presentation file or link tested for technical issues</li>
       </ul>
     </div>
   </div>
@@ -764,7 +794,7 @@
       <script type='text/javascript' src='https://www.freevisitorcounters.com/auth.php?id=b146e95860d46dc0746ff71ca8f9353313352ea5'></script>
       <script type="text/javascript" src="https://www.freevisitorcounters.com/en/home/counter/1399576/t/5"></script>
     </div>
-    <p>ALL 125 Assignment 3 Planning System &copy; 2023 | All notes saved locally in your browser</p>
+    <p>ALL 124 Assignment 3 Planning System &copy; 2023 | All notes saved locally in your browser</p>
   </footer>
 
   <script>
@@ -799,39 +829,35 @@
     }
 
     function prefillEmailBody() {
+      const thesis = document.getElementById('thesis-notes').value || 'No notes';
       const theme = document.getElementById('theme-notes').value || 'No notes';
-      const analysis = document.getElementById('analysis-notes').value || 'No notes';
-      const genai = document.getElementById('genai-notes').value || 'No notes';
-      const perspectives = document.getElementById('perspectives-notes').value || 'No notes';
-      const structure = document.getElementById('structure-notes').value || 'No notes';
+      const data = document.getElementById('data-notes').value || 'No notes';
+      const roles = document.getElementById('roles-notes').value || 'No notes';
       const contact = document.getElementById('contact-notes').value || 'No notes';
       
       const formattedNotes = `
-Theme & Shared Focus:
+Thesis Statements:
+${thesis}
+
+Final Argumentative Theme & Topic:
 ${theme}
 
-Individual Article Analysis:
-${analysis}
+Key Data:
+${data}
 
-GenAI Image Requirements:
-${genai}
-
-Cultural & Disciplinary Perspectives:
-${perspectives}
-
-Structure & Delivery Plan:
-${structure}
+Finalised Roles & Format:
+${roles}
 
 Contact Details & Meeting Plan:
 ${contact}
       `;
       
       document.getElementById('email-body').value = formattedNotes;
-      document.getElementById('email-subject').value = 'ALL 125 Assignment 3 - Team Notes';
+      document.getElementById('email-subject').value = 'ALL 124 Assignment 3 - Team Notes';
     }
 
     function sendEmail() {
-      const subject = document.getElementById('email-subject').value || 'ALL 125 Assignment 3 Notes';
+      const subject = document.getElementById('email-subject').value || 'ALL 124 Assignment 3 Notes';
       const body = document.getElementById('email-body').value;
       const mailtoLink = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       window.location.href = mailtoLink;
